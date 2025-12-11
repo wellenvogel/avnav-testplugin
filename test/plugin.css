@@ -1,0 +1,14 @@
+/*
+some test css
+ */
+
+.TestPosition span.parts {
+    white-space: pre;
+    display: block;
+}
+.TestPosition.fixed span.parts {
+    font-family: monospace;
+}
+.TestPosition.noheader .widgetHead{
+    display: none !important;
+}
