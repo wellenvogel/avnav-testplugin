@@ -1,7 +1,7 @@
 //test plugin
 
-(function(){
-    const api=avnav.api;
+export default (api)=>{
+
    const TestWidget={
        name:"TestPosition",
        storeKeys: {position:'nav.gps.position'},
@@ -39,4 +39,4 @@
        noCaption: {type: 'BOOLEAN',default:false,description:'if set omit the caption'},
    }
    api.registerWidget(TestWidget,Parameters);
-})()
+};
