@@ -12,3 +12,6 @@ some test css
 .TestPosition.noheader .widgetHead{
     display: none !important;
 }
+.TestPosition.widget{
+    /*color:blue !important*/
+}

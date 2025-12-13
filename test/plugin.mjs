@@ -21,7 +21,7 @@ export default (api)=>{
                className:className
            }
        },
-       caption: 'Position',
+       caption: 'ZPosition',
        renderHtml: (data)=>{
            let rt=`<span class="widgetData"><span class="parts first">${data.first}</span>`;
            if (data.second){
@@ -39,4 +39,10 @@ export default (api)=>{
        noCaption: {type: 'BOOLEAN',default:false,description:'if set omit the caption'},
    }
    api.registerWidget(TestWidget,Parameters);
+   console.log("user-test plugin.mjs loaded")
+   console.log("name",api.getPluginName());
+   console.log("baseUrl",api.getBaseUrl());
+   return ()=>{
+    console.log("cleanup called for user-test plugin.mjs");
+   }
 };
