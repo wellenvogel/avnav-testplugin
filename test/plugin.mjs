@@ -6,7 +6,7 @@ export default (api)=>{
        name:"TestPosition",
        storeKeys: {position:'nav.gps.position'},
        translateFunction:(state)=>{
-           let v=api.formatter.formatLonLats(state.position);
+           let v=api.formatter.specialLonLat(state.position);
            let className=state.noCaption?"noheader ":"";
            if (state.fixed){
                const parts=v.split(',');
@@ -21,7 +21,7 @@ export default (api)=>{
                className:className
            }
        },
-       caption: 'ZPosition',
+       caption: 'Position',
        renderHtml: (data)=>{
            let rt=`<span class="widgetData"><span class="parts first">${data.first}</span>`;
            if (data.second){
@@ -39,6 +39,8 @@ export default (api)=>{
        noCaption: {type: 'BOOLEAN',default:false,description:'if set omit the caption'},
    }
    api.registerWidget(TestWidget,Parameters);
+   api.registerFormatter("specialLonLat",(v,p)=>api.formatter.formatLonLats(v));
+   api.registerLayout("ptest",new URL('ptest.json',api.getBaseUrl()));
    console.log("user-test plugin.mjs loaded")
    console.log("name",api.getPluginName());
    console.log("baseUrl",api.getBaseUrl());
