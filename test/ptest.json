@@ -1,11 +1,6 @@
 {
-  "description": "The system default layout. No keys and no properties.",
+  "description": "Example Layout for the test plugin.",
   "layoutVersion": 1,
-  "properties": {
-    "layers": {
-      "ais": true
-    }
-  },
   "widgets": {
     "gpspage1": {
       "left": [
@@ -132,7 +127,8 @@
       "left": [
         {
           "fixed": true,
-          "name": "TestPosition"
+          "name": "TestPosition",
+          "className":"red"
         },
         {
           "name": "CenterDisplay"

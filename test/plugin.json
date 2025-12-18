@@ -1,0 +1,18 @@
+{
+    "version":"1.0.4",
+    "description":"a plugin to test various plugin interfaces",
+    "userApps":[
+        {
+            "url":"playground.html",
+            "iconFile":"playground.svg",
+            "title":"PlaygroundServer"
+        }
+    ],
+    "charts":[
+        {
+            "overviewUrl":"testchart/avnav.xml",
+            "name":"tpluginchart",
+            "icon":"playground.svg"
+        }
+    ]
+}

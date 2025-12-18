@@ -21,7 +21,7 @@ export default (api)=>{
                className:className
            }
        },
-       caption: 'Position',
+       caption: 'TPosition',
        renderHtml: (data)=>{
            let rt=`<span class="widgetData"><span class="parts first">${data.first}</span>`;
            if (data.second){
@@ -40,7 +40,8 @@ export default (api)=>{
    }
    api.registerWidget(TestWidget,Parameters);
    api.registerFormatter("specialLonLat",(v,p)=>api.formatter.formatLonLats(v));
-   api.registerLayout("ptest",new URL('ptest.json',api.getBaseUrl()));
+   api.registerLayout("ptest",'ptest.json');
+   api.registerUserApp("playground",'playground.html','playground.svg','Playground');
    console.log("user-test plugin.mjs loaded")
    console.log("name",api.getPluginName());
    console.log("baseUrl",api.getBaseUrl());
