@@ -1,6 +1,6 @@
 //test plugin
 
-export default (api)=>{
+export default async (api)=>{
 
    const TestWidget={
        name:"TestPosition",
@@ -45,6 +45,8 @@ export default (api)=>{
    console.log("user-test plugin.mjs loaded")
    console.log("name",api.getPluginName());
    console.log("baseUrl",api.getBaseUrl());
+   const cfg=await api.getConfig();
+   console.log("plugin config",cfg);
    return ()=>{
     console.log("cleanup called for user-test plugin.mjs");
    }

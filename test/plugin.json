@@ -1,5 +1,5 @@
 {
-    "version":"1.0.4",
+    "version":"1.0.6",
     "description":"a plugin to test various plugin interfaces",
     "userApps":[
         {
@@ -13,6 +13,38 @@
             "overviewUrl":"testchart/avnav.xml",
             "name":"tpluginchart",
             "icon":"playground.svg"
+        },
+        {
+            "layers":[
+                {
+                    "url":"http://t1.openseamap.org/seamark/",
+                    "name":"seamark",
+                    "minzoom":2,
+                    "maxzoom":18
+                },
+                {
+                    "url":"http://a.tile.openstreetmap.org/",
+                    "name":"OSM",
+                    "minzoom":2,
+                    "maxzoom":19
+                }
+            ],
+            "name":"tplugindirect",
+            "icon":"playground.svg"
+        }
+    ],
+    "layouts":[
+        {
+            "name":"ptestblue",
+            "file":"ptest-blue.json"
+        }
+    ],
+    "editableParameters":[
+        {
+            "name":"ptest",
+            "type":"NUMBER",
+            "default": 1,
+            "description": "a dummy test parameter"
         }
     ]
 }
