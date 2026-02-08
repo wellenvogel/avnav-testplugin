@@ -1,7 +1,15 @@
 //test plugin
 
 export default async (api)=>{
-
+   const HTM=api.modules().Htm;
+   const widgetClick=(ev)=>{
+    ev.stopPropagation();
+    api.showDialog({
+        title:'',
+        text:'Widget click',
+        buttons:[{name:'ok'}]
+    })
+   } 
    const TestWidget={
        name:"TestPosition",
        storeKeys: {position:'nav.gps.position'},
@@ -23,11 +31,10 @@ export default async (api)=>{
        },
        caption: 'TPosition',
        renderHtml: (data)=>{
-           let rt=`<span class="widgetData"><span class="parts first">${data.first}</span>`;
-           if (data.second){
-               rt+=`<span class="parts second">${data.second}</span>`;
-           }
-           rt+="</span>";
+           let rt=HTM`<span class="widgetData" onClick=${widgetClick}>
+            <span class="parts first">${data.first}</span>
+            ${data.second && HTM`<span class="parts second">${data.second}</span>`}
+           </span>`;
            return rt;
        }
    }
@@ -42,6 +49,56 @@ export default async (api)=>{
    api.registerFormatter("specialLonLat",(v,p)=>api.formatter.formatLonLats(v));
    api.registerLayout("ptest",'ptest.json');
    api.registerUserApp("playground",'playground.html','playground.svg','Playground');
+   const STOREKEY=api.getStoreBaseKey()+".showing";
+   let closeFunction=undefined;
+   const {useState}=api.modules().React;
+   const DialogRow=({label,txt,onChange})=>{
+    const [value,setValue]=useState(txt)
+    const change=(ev)=>{
+        setValue(ev.target.value);
+        onChange({l:label,v:ev.target.value});
+    }
+    return HTM`
+        <div class="dialogRow">
+            <span class="inputLabel">${label}</span>
+            <input type="text" class="value input" value=${value} onChange=${change}/>
+        </div>
+    `
+   }
+   const rows=[
+    ['row1','value1'],
+    ['row2','value2']
+   ];
+   api.registerUserButton({
+    name:'TestButton',
+    icon:'playground.svg',
+    onClick:async (ev)=>{
+        console.log("TestButton",ev);
+        if (closeFunction){
+            closeFunction();
+            return;
+        }
+        const cf=await api.showDialog({
+            title:'Test',
+            //text:'Simple Test Dialog',
+            text: HTM`<div class="testDialog">
+                ${rows.map(row=>HTM`<${DialogRow} label=${row[0]} txt=${row[1]} onChange=${nv=>console.log("change",nv)}/>`)}
+                <//>`,
+            className: 'testplugin',
+            fullscreen: true,
+            onClose:()=>{
+                closeFunction=undefined;
+                api.setStoreData(STOREKEY,false);
+            }
+        })
+        closeFunction=cf;
+        //window.setTimeout(cf,20000);
+        api.setStoreData(STOREKEY,true);
+    },
+    storeKeys: {
+        toggle:STOREKEY
+    }
+   },'navpage');
    console.log("user-test plugin.mjs loaded")
    console.log("name",api.getPluginName());
    console.log("baseUrl",api.getBaseUrl());
