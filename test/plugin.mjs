@@ -82,7 +82,7 @@ export default async (api)=>{
             title:'Test',
             //text:'Simple Test Dialog',
             text: HTM`<div class="testDialog">
-                ${rows.map(row=>HTM`<${DialogRow} label=${row[0]} txt=${row[1]} onChange=${nv=>console.log("change",nv)}/>`)}
+                ${rows.map(row=>HTM`<${DialogRow} label=${row[0]} key=${row[0]} txt=${row[1]} onChange=${nv=>console.log("change",nv)}/>`)}
                 <//>`,
             className: 'testplugin',
             fullscreen: true,
