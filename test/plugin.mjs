@@ -1,7 +1,8 @@
 //test plugin
 
+import {Test} from './helper.mjs'
+import HTM from 'Htm';
 export default async (api)=>{
-   const HTM=api.modules().Htm;
    const widgetClick=(ev)=>{
     ev.stopPropagation();
     api.showDialog({
@@ -59,6 +60,7 @@ export default async (api)=>{
         onChange({l:label,v:ev.target.value});
     }
     return HTM`
+        <${Test} text="Haha"/>
         <div class="dialogRow">
             <span class="inputLabel">${label}</span>
             <input type="text" class="value input" value=${value} onChange=${change}/>
