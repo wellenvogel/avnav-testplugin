@@ -2,7 +2,9 @@
 
 import {Test} from './helper.mjs'
 import HTM from 'Htm';
+import {Tile as olTile} from 'ol';
 export default async (api)=>{
+    const testTile=new olTile([0,1,2]);
    const widgetClick=(ev)=>{
     ev.stopPropagation();
     api.showDialog({
