@@ -1,8 +1,8 @@
 //test plugin
 
 import {Test} from './helper.mjs'
-import HTM from 'Htm';
-import {Tile as olTile} from 'ol';
+import HTM from '/modules/htm.js';
+import {Tile as olTile} from '/modules/ol.js';
 export default async (api)=>{
     const testTile=new olTile([0,1,2]);
    const widgetClick=(ev)=>{
@@ -85,7 +85,7 @@ export default async (api)=>{
         const cf=await api.showDialog({
             title:'Test',
             //text:'Simple Test Dialog',
-            text: HTM`<div class="testDialog">
+            html: HTM`<div class="testDialog">
                 ${rows.map(row=>HTM`<${DialogRow} label=${row[0]} key=${row[0]} txt=${row[1]} onChange=${nv=>console.log("change",nv)}/>`)}
                 <//>`,
             className: 'testplugin',
