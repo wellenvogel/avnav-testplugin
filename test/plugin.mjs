@@ -51,8 +51,16 @@ export default async (api)=>{
    api.registerWidget(TestWidget,Parameters);
    api.registerFormatter("specialLonLat",(v,p)=>api.formatter.formatLonLats(v));
    api.registerLayout("ptest",'ptest.json');
-   api.registerUserApp("playground",'playground.html','playground.svg','Playground');
+   api.registerUserApp({
+    name:"playground",
+    icon:'playground.svg',
+    displayName:'playground'
+   },{
+    url:'playground.html',
+    title:'Playground Client'
+   });
    const STOREKEY=api.getStoreBaseKey()+".showing";
+   const STOREKEYFULL=api.getStoreBaseKey()+".showingFull";
    let closeFunction=undefined;
    const {useState}=api.modules().React;
    const DialogRow=({label,txt,onChange})=>{
@@ -73,15 +81,12 @@ export default async (api)=>{
     ['row1','value1'],
     ['row2','value2']
    ];
-   api.registerUserButton({
-    name:'TestButton',
-    icon:'playground.svg',
-    onClick:async (ev)=>{
-        console.log("TestButton",ev);
+   const showDialog=async (fullscreen)=>{
         if (closeFunction){
             closeFunction();
             return;
         }
+        const storeKey=fullscreen?STOREKEYFULL:STOREKEY;
         const cf=await api.showDialog({
             title:'Test',
             //text:'Simple Test Dialog',
@@ -89,15 +94,41 @@ export default async (api)=>{
                 ${rows.map(row=>HTM`<${DialogRow} label=${row[0]} key=${row[0]} txt=${row[1]} onChange=${nv=>console.log("change",nv)}/>`)}
                 <//>`,
             className: 'testplugin',
-            fullscreen: true,
+            fullscreen: fullscreen,
             onClose:()=>{
                 closeFunction=undefined;
-                api.setStoreData(STOREKEY,false);
-            }
+                api.setStoreData(storeKey,false);
+            },
+            buttons:fullscreen?[]:[{name:'DBCancel'}]
+
         })
         closeFunction=cf;
         //window.setTimeout(cf,20000);
-        api.setStoreData(STOREKEY,true);
+        api.setStoreData(storeKey,true);
+   }
+   
+   api.registerUserButton({
+    name:'DFull',
+    shortText:'PI full',
+    longText: 'test full screen',
+    icon:'playground.svg',
+    onClick:async (ev)=>{
+        console.log("TestButton full",ev);
+        showDialog(true);
+    },
+    storeKeys: {
+        toggle:STOREKEYFULL
+    }
+   },'navpage');
+
+   api.registerUserButton({
+    name:'DNormal',
+    shortText:'PI dia',
+    longText: 'test normal dialog',
+    icon:'playground.svg',
+    onClick:async (ev)=>{
+        console.log("TestButton normal",ev);
+        showDialog();
     },
     storeKeys: {
         toggle:STOREKEY
