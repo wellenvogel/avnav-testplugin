@@ -87,11 +87,28 @@ export default async (api)=>{
             return;
         }
         const storeKey=fullscreen?STOREKEYFULL:STOREKEY;
+        let route='default';
+        const normalButtons=[
+            {
+                name:'EditRoute',
+                onClick: async (ev)=>{
+                    console.log("EditRoute clicked", ev);
+                    try{
+                        await api.editRoute(route,ev);
+                    }catch(e){
+                        api.showToast("Failed to edit route: " + e);
+                    }
+                }
+            }
+        ]
         const cf=await api.showDialog({
             title:'Test',
             //text:'Simple Test Dialog',
             html: HTM`<div class="testDialog">
                 ${rows.map(row=>HTM`<${DialogRow} label=${row[0]} key=${row[0]} txt=${row[1]} onChange=${nv=>console.log("change",nv)}/>`)}
+                <${DialogRow} label="route name" key="route name" txt=${route} onChange=${nv=>{
+                    route=nv.v;
+                }}/>
                 <//>`,
             className: 'testplugin',
             fullscreen: fullscreen,
@@ -99,7 +116,7 @@ export default async (api)=>{
                 closeFunction=undefined;
                 api.setStoreData(storeKey,false);
             },
-            buttons:fullscreen?[]:[{name:'DBCancel'}]
+            buttons:fullscreen?normalButtons:normalButtons.concat([{name:'DBCancel'}])
 
         })
         closeFunction=cf;
